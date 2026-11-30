@@ -1,93 +1,167 @@
 # Volunteer Management System
 
-ASP.NET Core MVC | Entity Framework Core | SQL Server
+### ASP.NET Core MVC | Entity Framework Core | SQL Server | Data Quality Monitoring
 
-A portfolio project demonstrating volunteer management, attendance tracking, data quality monitoring, operational reporting, and business rule enforcement.
+A portfolio project demonstrating the complete software lifecycle, including:
+
+- Software Development
+- Systems Analysis
+- Application Support
+- Data Quality Management
+- Database Design
+- Reporting & Analytics
+- Testing & Validation
+- Operational Support Documentation
 
 ---
 
-## Overview
+# Overview
 
-The Volunteer Management System (VMS) is a web-based application designed to manage:
+The Volunteer Management System (VMS) is a web-based application designed to support volunteer organizations by managing:
 
 - Volunteers
 - Events
 - Registrations
 - Attendance
-- Data Quality Metrics
-- Operational Reporting
+- Volunteer Hours
+- Operational Dashboards
+- Data Quality Monitoring
 
-The project was built to demonstrate application development, systems analysis, information quality management, and application support skills.
+The project was developed to showcase both technical development skills and operational support capabilities typically required in Application Support, Systems Analysis, and Information Quality roles.
 
 ---
 
-## Features
+# Business Problem
 
-### Volunteer Management
+Many volunteer organizations rely on spreadsheets, email communication, and manual processes to manage volunteers and events.
+
+These approaches often lead to:
+
+- Duplicate records
+- Missing contact information
+- Registration errors
+- Attendance tracking issues
+- Inaccurate reporting
+- Limited operational visibility
+
+The Volunteer Management System addresses these challenges through centralized management, automated validation, and data quality monitoring.
+
+---
+
+# Key Features
+
+## Volunteer Management
 
 - Create Volunteers
 - Edit Volunteers
 - Delete Volunteers
-- Volunteer Search
+- View Volunteer Details
+- Unique Email Enforcement
 
-### Event Management
+---
+
+## Event Management
 
 - Create Events
-- Event Capacity Tracking
-- Event Status Management
+- Edit Events
+- Delete Events
+- Event Capacity Management
+- Event Status Tracking
 
-### Registration Management
+---
+
+## Registration Management
 
 - Register Volunteers for Events
-- Prevent Duplicate Registrations
+- Event and Status Filtering
 - Registration Status Tracking
+- Duplicate Registration Prevention
+- Capacity Validation
 
-### Attendance Tracking
+Registration statuses include:
+
+- Registered
+- Waitlisted
+- Cancelled
+
+---
+
+## Attendance Management
 
 - Record Attendance
 - Track Volunteer Hours
 - Attendance Status Tracking
+- Volunteer/Event Selection via Dropdowns
 
-### Data Quality Dashboard
+Attendance statuses include:
 
-- Duplicate Registration Detection
-- Missing Contact Information
-- Attendance Exceptions
-- Capacity Alerts
-
-### Reporting
-
-- Volunteer Hours Leaderboard
-- Registration Metrics
-- Attendance Metrics
+- Present
+- Absent
+- Excused
 
 ---
 
-## Screenshots
+## Reporting & Analytics
+
+### Volunteer Hours Leaderboard
+
+Provides:
+
+- Volunteer Rankings
+- Total Hours Served
+- Events Attended
+
+### Attendance Metrics
+
+Provides:
+
+- Present Counts
+- Absent Counts
+- Excused Counts
+- Total Volunteer Hours
+
+---
+
+## Operational Dashboards
 
 ### Executive Dashboard
 
-![Executive Dashboard](https://github.com/Grodoz/VolunteerManagementSystem/blob/master/msedge_LJ6q2viJIP.png)
+Displays:
 
-### Volunteer Management
-
-![Volunteer Management](https://github.com/Grodoz/VolunteerManagementSystem/blob/master/msedge_ormw6P6b0z.png)
+- Total Volunteers
+- Data Quality Score
+- Missing Email Records
+- Duplicate Email Records
+- Invalid Phone Records
 
 ### Registration Dashboard
 
-![Registration Dashboard](https://github.com/Grodoz/VolunteerManagementSystem/blob/master/msedge_hvQ0CImGAO.png)
+Displays:
 
-### Attendance Management
+- Total Registrations
+- Registered Count
+- Waitlisted Count
+- Cancelled Count
 
-![Attendance Management](https://github.com/Grodoz/VolunteerManagementSystem/blob/master/msedge_qq7KXtFmnZ.png)
+### Capacity Monitoring
 
-### Volunteer Hours Report
+Identifies:
 
-![Volunteer Hours Report](https://github.com/Grodoz/VolunteerManagementSystem/blob/master/msedge_gze65xFhjN.png)
+- Events approaching capacity
+- Potential overbooking risks
+
+### Attendance Exceptions
+
+Identifies:
+
+- Present with Zero Hours
+- Excessive Hours
+- Attendance Without Registration
+- Missing Status Values
 
 ---
 
-## System Architecture
+# System Architecture
 
 ```text
 Volunteer
@@ -100,147 +174,38 @@ Event
     │
     ▼
 Attendance
+    │
+    ▼
+Reporting & Analytics
 ```
 
 ---
 
-## Entity Relationship Diagram
+# Technology Stack
 
-```text
-Volunteers
-----------
-VolunteerId (PK)
-
-Events
-------
-EventId (PK)
-
-Registrations
--------------
-RegistrationId (PK)
-VolunteerId (FK)
-EventId (FK)
-
-Attendance
-----------
-AttendanceId (PK)
-VolunteerId (FK)
-EventId (FK)
-```
-
-Add ERD image here:
-
-![ERD](https://github.com/Grodoz/VolunteerManagementSystem/blob/master/SSMS_9FqHjKkXIF.png)
-
----
-
-## Business Rules
-
-### Registration Rules
-
-- Volunteer must exist
-- Event must exist
-- Volunteer may not register twice for the same event
-- Event capacity may not be exceeded
-
-### Attendance Rules
-
-- Volunteer must exist
-- Event must exist
-- One attendance record per volunteer/event
-- Hours served must be between 0 and 24
-
-### Data Quality Rules
-
-- Volunteer email addresses must be unique
-- Duplicate registrations are prohibited
-- Invalid attendance entries are identified
-- Capacity exceptions are monitored
-
----
-
-## Data Quality Controls
-
-| Control | Type |
-|----------|----------|
-| Unique Volunteer Email | Unique Index |
-| Volunteer Registration Uniqueness | Composite Unique Index |
-| Attendance Uniqueness | Composite Unique Index |
-| Volunteer Foreign Key | Referential Integrity |
-| Event Foreign Key | Referential Integrity |
-| Attendance Status Validation | Check Constraint |
-| Hours Validation | Check Constraint |
-
----
-
-## Operational Dashboards
-
-### Registration Dashboard
-
-Metrics:
-
-- Total Registrations
-- Registered
-- Waitlisted
-- Cancelled
-
-### Capacity Monitoring
-
-Identifies:
-
-- Events above 80% capacity
-- Potential overbooking risk
-
-### Attendance Exceptions
-
-Identifies:
-
-- Present with Zero Hours
-- Attendance Without Registration
-- Excessive Hours
-- Missing Status
-
----
-
-## Reports
-
-### Volunteer Hours Leaderboard
-
-Displays:
-
-- Volunteer Rank
-- Total Hours Served
-- Events Attended
-
-### Attendance Analytics
-
-Displays:
-
-- Present Count
-- Absent Count
-- Excused Count
-- Total Volunteer Hours
-
----
-
-## Technology Stack
-
-### Front-End
+## Front-End
 
 - Razor Views
 - Bootstrap 5
+- HTML5
+- CSS3
 
-### Back-End
+## Back-End
 
 - ASP.NET Core MVC
 - C#
 
-### Database
+## Data Access
+
+- Entity Framework Core
+- LINQ
+
+## Database
 
 - SQL Server
-- Entity Framework Core
+- Transact-SQL
 
-### Development Tools
+## Development Tools
 
 - Visual Studio
 - SQL Server Management Studio
@@ -249,121 +214,352 @@ Displays:
 
 ---
 
-## Database Constraints
+# Database Design
 
-### Volunteers
+Core entities include:
 
-```sql
-UNIQUE (EmailAddress)
+```text
+Volunteers
+
+Events
+
+Registrations
+
+Attendance
 ```
+
+Relationships:
+
+```text
+Volunteer → Registrations
+
+Event → Registrations
+
+Volunteer → Attendance
+
+Event → Attendance
+```
+
+---
+
+# Data Quality Controls
+
+The application includes multiple database-level and application-level controls.
+
+## Uniqueness
+
+### Volunteer Email
+
+```text
+Unique Email Address
+```
+
+Enforced through:
+
+```text
+Unique Index
+```
+
+---
 
 ### Registrations
 
-```sql
-UNIQUE (VolunteerId, EventId)
+```text
+VolunteerId + EventId
 ```
+
+Enforced through:
+
+```text
+Unique Composite Index
+```
+
+---
 
 ### Attendance
 
-```sql
-UNIQUE (VolunteerId, EventId)
+```text
+VolunteerId + EventId
 ```
 
-### Status Validation
-
-```sql
-CHECK AttendanceStatus
-```
-
-```sql
-CHECK RegistrationStatus
-```
-
----
-
-## Reporting Examples
-
-Example Volunteer Leaderboard:
+Enforced through:
 
 ```text
-Rank  Volunteer            Hours
-
-1     Richard Broyles      84.5
-
-2     John Smith           67.0
-
-3     Mary Jones           52.0
+Unique Composite Index
 ```
 
 ---
 
-## Test Data
+## Referential Integrity
 
-A synthetic data generator script is included.
+Foreign keys enforce:
 
-Populates:
+```text
+Registrations → Volunteers
 
-- Volunteers
-- Events
-- Registrations
-- Attendance
+Registrations → Events
 
-Also generates sample data-quality exceptions for testing dashboards.
+Attendance → Volunteers
 
----
-
-## Future Enhancements
-
-- Authentication & Authorization
-- Volunteer Certifications
-- Event Waitlists
-- Export to Excel
-- Advanced Analytics Dashboard
-- Volunteer Achievement Tracking
+Attendance → Events
+```
 
 ---
 
-## Skills Demonstrated
+## Validation Controls
 
-### Software Development
+### Attendance Hours
+
+```text
+0 <= HoursServed <= 24
+```
+
+### Registration Status
+
+```text
+Registered
+
+Waitlisted
+
+Cancelled
+```
+
+### Attendance Status
+
+```text
+Present
+
+Absent
+
+Excused
+```
+
+---
+
+# Documentation
+
+## Architecture
+
+```text
+docs/architecture/SystemArchitecture.md
+```
+
+Provides:
+
+- Application Architecture
+- Database Architecture
+- Data Flow
+- Operational Design
+
+---
+
+## Deployment
+
+```text
+docs/setup/DeploymentGuide.md
+```
+
+Provides:
+
+- Installation Steps
+- Configuration Instructions
+- Validation Procedures
+
+---
+
+## Testing
+
+### Test Cases
+
+```text
+docs/testing/TestCases.md
+```
+
+Contains 31 functional, integration, and data quality test cases.
+
+### Test Summary
+
+```text
+docs/testing/TestSummary.md
+```
+
+Contains testing results and validation outcomes.
+
+---
+
+## Runbooks
+
+Located in:
+
+```text
+docs/runbooks/
+```
+
+Runbooks include:
+
+- Volunteer Registration Failure
+- Database Connectivity Failure
+- Attendance Reporting Discrepancy
+- Data Quality Dashboard Investigation
+- Capacity Alert Resolution
+- Incident Management Process
+
+---
+
+## Project Retrospective
+
+```text
+docs/project/LessonsLearned.md
+```
+
+Documents:
+
+- Technical Challenges
+- Architectural Decisions
+- Data Quality Controls
+- Lessons Learned
+
+---
+
+# Screenshots
+
+```text
+Screenshots/
+```
+
+## Executive Dashboard
+
+Displays organizational and data quality KPIs.
+
+## Volunteer Management
+
+Volunteer administration and maintenance.
+
+## Registration Dashboard
+
+Registration monitoring, filtering, and capacity alerts.
+
+## Attendance Management
+
+Attendance recording and volunteer hours tracking.
+
+## Volunteer Hours Leaderboard
+
+Volunteer participation reporting.
+
+## Data Quality Dashboard
+
+Operational data quality monitoring.
+
+---
+
+# Testing Results
+
+| Area | Tests |
+|--------|--------:|
+| Volunteers | 4 |
+| Events | 3 |
+| Registrations | 5 |
+| Attendance | 7 |
+| Dashboards | 5 |
+| Reporting | 3 |
+| Data Quality | 4 |
+| Total | 31 |
+
+Result:
+
+```text
+PASS
+```
+
+---
+
+# Application Support Features
+
+This project includes operational support artifacts typically found in enterprise environments:
+
+- Incident Management Process
+- Root Cause Analysis Procedures
+- Support Runbooks
+- Validation Queries
+- Dashboard Monitoring
+- Data Quality Monitoring
+
+---
+
+# Skills Demonstrated
+
+## Software Development
 
 - ASP.NET Core MVC
 - C#
 - Entity Framework Core
 - SQL Server
 
-### Systems Analysis
+## Systems Analysis
 
-- Business Rule Definition
-- Relational Database Design
+- Business Rules Analysis
 - Process Modeling
+- Database Design
+- Requirements Documentation
 
-### Data Quality
+## Data Quality
 
-- Data Profiling
-- Exception Reporting
-- Constraint Enforcement
 - Data Validation
+- Constraint Enforcement
+- Exception Monitoring
+- Data Quality Dashboards
 
-### Application Support
+## Application Support
 
-- Operational Dashboards
-- Monitoring Metrics
-- Incident Analysis Concepts
-- Data Quality Monitoring
+- Incident Management
+- Troubleshooting
+- Root Cause Analysis
+- Operational Monitoring
+
+## Reporting & Analytics
+
+- Dashboard Development
+- KPI Reporting
+- Volunteer Analytics
+- Attendance Analytics
 
 ---
 
-## Author
+# Future Enhancements
 
-Richard Broyles
+Potential future enhancements include:
 
-BS Information Science
+- Authentication & Authorization
+- Role-Based Security
+- Audit Logging
+- CSV Export
+- Excel Export
+- Advanced Analytics
+- Volunteer Certification Tracking
+- Event Waitlists
+
+---
+
+# Author
+
+**Richard Broyles**
+
+BS Information Science  
 MS Information Quality
 
-Focused on:
+Areas of Interest:
 
 - Systems Analysis
 - Application Support
+- Data Governance
 - Data Quality Management
 - Software Development
+
+---
+
+# Portfolio Disclaimer
+
+This application was created as a portfolio project to demonstrate software development, systems analysis, application support, and information quality management skills.
+
+All data, documentation, test cases, runbooks, and reports are fictional and do not contain confidential or proprietary information.
